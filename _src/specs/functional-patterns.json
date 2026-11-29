@@ -1,0 +1,60 @@
+{
+ "slug": "functional-patterns",
+ "company": "Functional Patterns",
+ "full_name": "naudi aguilar",
+ "logo": "functional-patterns.png",
+ "shot": "functional-patterns.jpg",
+ "shot_caption": "functionalpatterns.com",
+ "saw_lines": [
+  "People buying joint training ask whether it fits their pain before they ask about price or start date.",
+  "So the sale is lost in the first two lines, where a stranger decides whether to keep reading or scroll past.",
+  "Your 30 live ads never mention shipping or delivery, yet your site answers it. Put the shipping answer in the first line of every ad aimed at new buyers."
+ ],
+ "sender": "Paraskevi Paraskevi",
+ "ads": {
+  "source": "Meta Ad Library, active ads, 29 Nov 2026",
+  "stats": [
+   [
+    "30",
+    "live Meta ads"
+   ],
+   [
+    "0",
+    "ads mention shipping"
+   ],
+   [
+    "81%",
+    "of copy before offer"
+   ],
+   [
+    "0",
+    "proof numbers in ads"
+   ]
+  ],
+  "points": [
+   [
+    "Shipping goes unanswered in ads",
+    "0 of 30 ads mention shipping or delivery, yet your site explains it. A new buyer with that question scrolls on. Put the answer in the first line of every ad aimed at new buyers, plainly, before the hook."
+   ],
+   [
+    "Offer buried in the copy",
+    "The offer appears after 81% of the copy on a median ad of 97 words, so most viewers miss it. Open the first two lines of every ad with the bundle your site lists, which none of your 30 ads mention."
+   ],
+   [
+    "Price never shows in ads",
+    "Your site shows prices from $11.99 to $79.95, yet 0 of 30 ads mention price, so buyers cannot judge the cost. Lead one ad with a single price from your site in its first line, beside the 10-week program it buys."
+   ],
+   [
+    "No proof number in ads",
+    "0 of 30 ads carry a proof number in the copy, so a buyer has nothing specific to trust before clicking. Collect one count you can stand behind, such as reviews or orders shipped, and open one batch with it."
+   ]
+  ],
+  "images": [
+   "functional-patterns_1.jpg",
+   "functional-patterns_2.jpg",
+   "functional-patterns_3.jpg"
+  ]
+ },
+ "ads_1": "Shipping and bundle led ads for new buyers, with the answer in line one",
+ "soc_1": "Brand social strategy across Facebook, Instagram and Youtube"
+}
