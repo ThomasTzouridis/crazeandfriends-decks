@@ -1,0 +1,60 @@
+{
+ "slug": "braingain",
+ "company": "BrainGain",
+ "full_name": "Dil Manji",
+ "logo": "braingain.png",
+ "shot": "braingain.jpg",
+ "shot_caption": "braingain.fit",
+ "saw_lines": [
+  "Dumbbell buyers compare weight range, footprint and warranty for weeks, then buy once and keep the pair for years.",
+  "So the sale is won in the first line, where a buyer decides whether the delivery answer is worth a click.",
+  "Your site shows 100,000+ customers and 2,000+ reviews, yet none of your 29 ads carry either number. Put 2,000+ reviews on every creative and open two ads with a review quote."
+ ],
+ "sender": "Jelena Novaković",
+ "ads": {
+  "source": "Meta Ad Library, active ads, 1 Dec 2026",
+  "stats": [
+   [
+    "29",
+    "live Meta ads"
+   ],
+   [
+    "0",
+    "ads show proof numbers"
+   ],
+   [
+    "0",
+    "ads mention shipping"
+   ],
+   [
+    "6",
+    "ads use claim words"
+   ]
+  ],
+  "points": [
+   [
+    "Proof numbers missing from ads",
+    "Your site shows 100,000+ customers and 2,000+ reviews, yet none of your 29 ads carry either number, so cold buyers have no proof to act on. Put 2,000+ reviews on every creative and open two ads with a review quote."
+   ],
+   [
+    "Shipping question goes unanswered",
+    "Your site explains delivery, yet 0 of 29 ads mention shipping, so a new buyer must leave the feed to learn it. Answer the delivery question in the first line of ads aimed at new buyers, naming your free shipping."
+   ],
+   [
+    "Claim words limit reach",
+    "6 of 21 ads use claim words like clinically, cure and guaranteed results, which invite review and cut reach. Swap those lines for what customers noticed, like weight changes in 3 seconds, and test it in two new ads."
+   ],
+   [
+    "One opener repeats across ads",
+    "8 of 21 copy ads open on the same German line, so most copy reads as one ad. Test two new openers against it: one leads with 26 weights in one pair, the other with the compact footprint."
+   ]
+  ],
+  "images": [
+   "braingain_1.jpg",
+   "braingain_2.jpg",
+   "braingain_3.jpg"
+  ]
+ },
+ "ads_1": "Creative leading with 26 weights in one pair, tested against the German opener",
+ "soc_1": "Brand social strategy across Facebook, Instagram, TikTok and YouTube"
+}
