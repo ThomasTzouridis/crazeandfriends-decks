@@ -1,0 +1,60 @@
+{
+ "slug": "secend",
+ "company": "Secend",
+ "full_name": "Angeline Suppiger",
+ "logo": "secend.png",
+ "shot": "secend.jpg",
+ "shot_caption": "secend.ch",
+ "saw_lines": [
+  "Rescued food shoppers weigh the bargain against the unknown: what arrives, when, and whether it is still good to eat.",
+  "So the sale is won or lost in the opening line, and your ads answer price but never delivery.",
+  "Your site explains delivery, yet 0 of 28 ads mention shipping. Open ads for new buyers with one line on how the order reaches the door, then test it against your hook."
+ ],
+ "sender": "Nemanja Stanojević",
+ "ads": {
+  "source": "Meta Ad Library, active ads, 30 Nov 2026",
+  "stats": [
+   [
+    "28",
+    "live Meta ads"
+   ],
+   [
+    "0",
+    "ads mention shipping"
+   ],
+   [
+    "3",
+    "open on one hook"
+   ],
+   [
+    "18",
+    "are catalog feed ads"
+   ]
+  ],
+  "points": [
+   [
+    "Shipping goes unanswered",
+    "Your site explains delivery, yet 0 of 28 ads mention shipping, so new buyers have no reason to order. Open ads for them with one line on how the order reaches their door, and test it against your current hook."
+   ],
+   [
+    "No proof number in ads",
+    "0 of 10 copy ads carry a proof number, so a new buyer has nothing concrete to trust. Collect one figure you can stand behind, like a review count, and open the next batch of ads with it on the creative."
+   ],
+   [
+    "One opener leads the copy",
+    "3 of 10 copy ads open on one French line while the rest differ, so no angle gets a real test. Write two new openers, one on price and one on rescued food, and test both against the current opener."
+   ],
+   [
+    "Feed ads have no story",
+    "18 of 28 live ads are catalog feed ads with no story, so buyers see product tiles. Add three video ads showing a rescued basket being packed, each with its own opening line, so the feed gets a reason to click."
+   ]
+  ],
+  "images": [
+   "secend_1.jpg",
+   "secend_2.jpg",
+   "secend_3.jpg"
+  ]
+ },
+ "ads_1": "Delivery first ads for rescued food, tested against the current 80% price opener",
+ "soc_1": "Brand social strategy across Instagram, TikTok and YouTube"
+}
