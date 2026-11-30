@@ -1,0 +1,60 @@
+{
+ "slug": "valmont",
+ "company": "Valmont",
+ "full_name": "Sophie Vann Guillon",
+ "logo": "valmont.png",
+ "shot": "valmont.jpg",
+ "shot_caption": "lamaisonvalmont.com",
+ "saw_lines": [
+  "Anti-aging buyers compare a few trusted brands, then stay loyal for years once a routine works.",
+  "So the sale is won or lost in the first line, where the offer and proof belong, before a buyer moves on.",
+  "Your site runs a first order discount, yet 0 of 19 ads mention it. Lead three new ads with that offer in the opening line and on the creative."
+ ],
+ "sender": "Jovana Milojević",
+ "ads": {
+  "source": "Meta Ad Library, active ads, 30 Nov 2026",
+  "stats": [
+   [
+    "30",
+    "live Meta ads"
+   ],
+   [
+    "0",
+    "ads mention your offer"
+   ],
+   [
+    "11",
+    "ads land on homepage"
+   ],
+   [
+    "0",
+    "proof numbers in ads"
+   ]
+  ],
+  "points": [
+   [
+    "Offer missing from ads",
+    "Your site runs a first order discount, yet 0 of 19 ads mention it or any offer. New buyers have no reason to act today. Lead three new ads with that first order offer in the opening line."
+   ],
+   [
+    "Claim words limit reach",
+    "2 of 19 ads use claim words like clinically, cure or guaranteed results. Those invite review scrutiny and lose skeptical buyers. Swap them for what customers noticed in week one, such as smoother skin, and open each new ad with it."
+   ],
+   [
+    "No proof in your ads",
+    "0 of 19 ads carry a proof number, so a first buyer has nothing concrete to trust before they click. Collect one number, such as a review count or orders shipped, and make it the opening line of three new ads."
+   ],
+   [
+    "Shop now lands on homepage",
+    "11 Shop now ads send buyers to the homepage instead of a product page, so the promise and first screen do not match. Point each one to the product it shows, such as the collagen mask in your seasonal videos."
+   ]
+  ],
+  "images": [
+   "valmont_1.jpg",
+   "valmont_2.jpg",
+   "valmont_3.jpg"
+  ]
+ },
+ "ads_1": "Seasonal reset videos for the collagen mask, first order offer up front",
+ "soc_1": "Brand social strategy across Facebook and Instagram"
+}
