@@ -1,0 +1,60 @@
+{
+ "slug": "delidoor",
+ "company": "Délidoor",
+ "full_name": "Jacques Lépron",
+ "logo": "delidoor.png",
+ "shot": "delidoor.jpg",
+ "shot_caption": "delidoor.com.au",
+ "saw_lines": [
+  "Frozen dinner buyers don&rsquo;t pick by brand. They pick what they can reheat tonight, then reorder when the freezer runs low.",
+  "So the sale is won in the ad itself. Without an offer or review count, buyers have no reason to act.",
+  "Your site shows 441 reviews on Beef Bourguignon, yet 0 of 30 ads show a review count. Put 441 on the creative and open two ads with a review quote."
+ ],
+ "sender": "Ognjen Varađanin",
+ "ads": {
+  "source": "Meta Ad Library, active ads, 1 Dec 2026",
+  "stats": [
+   [
+    "30",
+    "live Meta ads"
+   ],
+   [
+    "0",
+    "ads show reviews"
+   ],
+   [
+    "4",
+    "ads name the offer"
+   ],
+   [
+    "5",
+    "ads land on homepage"
+   ]
+  ],
+  "points": [
+   [
+    "Proof missing from ads",
+    "Your site shows 441 reviews on Beef Bourguignon, yet 0 of 30 ads carry a review count. A new buyer cannot taste it first. Put 441 reviews on the creative and open two ads with a customer quote."
+   ],
+   [
+    "First order offer missing",
+    "Your site offers $50 off the first order, but 4 of 22 ads mention it. Without it up top, a new buyer has no reason to act. Put the $50 first order offer in line one of three new ads."
+   ],
+   [
+    "Creator ads from brand page",
+    "4 of 22 ads are creator style posts with a code, a hashtag or an @mention, yet they run from the brand page. Whitelist those four from the creator account and cut three new variations."
+   ],
+   [
+    "Shop now lands on homepage",
+    "5 Shop now ads send buyers to the homepage, not the product they saw. A buyer who clicks a specific meal has to hunt for it. Point each to the product its ad shows, such as Beef Bourguignon at $28."
+   ]
+  ],
+  "images": [
+   "delidoor_1.jpg",
+   "delidoor_2.jpg",
+   "delidoor_3.jpg"
+  ]
+ },
+ "ads_1": "Beef Bourguignon creative led by 441 reviews and the $50 first order offer",
+ "soc_1": "Brand social strategy across Facebook, Instagram and YouTube"
+}
