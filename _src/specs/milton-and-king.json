@@ -1,0 +1,60 @@
+{
+ "slug": "milton-and-king",
+ "company": "Milton & King",
+ "full_name": "Richard Capp",
+ "logo": "milton-and-king.png",
+ "shot": "milton-and-king.jpg",
+ "shot_caption": "miltonandking.com",
+ "saw_lines": [
+  "Wallpaper buyers see a room in their head first, then ask for a sample before they commit to a full roll.",
+  "So the sale is won in line one, where a shopper sees a price and a sample offer or keeps scrolling.",
+  "Your homepage shows $3.18 to $7.58, yet none of your 30 ads mention price. Lead one ad with the $3.18 figure so buyers see the entry cost before they click."
+ ],
+ "sender": "Paraskevi Paraskevi",
+ "ads": {
+  "source": "Meta Ad Library, active ads, 2 Dec 2026",
+  "stats": [
+   [
+    "30",
+    "live Meta ads"
+   ],
+   [
+    "0",
+    "ads mention price"
+   ],
+   [
+    "3",
+    "creator posts run as ads"
+   ],
+   [
+    "0",
+    "ads mention free shipping"
+   ]
+  ],
+  "points": [
+   [
+    "Price never appears in ads",
+    "Your homepage prices run from $3.18 to $7.58, yet 0 of 30 ads mention price, so a shopper has to click just to learn what it costs. Lead one ad with the $3.18 price and test it against your current hooks."
+   ],
+   [
+    "No proof number in ads",
+    "None of your 30 ads carries a proof number, so a first time buyer has nothing concrete to weigh before ordering. Collect one real figure, such as a review count or orders shipped, and open the next batch with it."
+   ],
+   [
+    "Creator posts run as ads",
+    "3 of your 16 fixed copy ads are creator posts with a code, #ad or @mention, but they run from the brand page, so they read as a brand pitch. Whitelist them from the creator accounts and cut three variations."
+   ],
+   [
+    "Free shipping never in ads",
+    "Your site promotes free shipping on small sample orders, yet 0 of 16 ads mention it, so a new buyer has no reason to order a sample. Answer the shipping question in line one of your ads for new buyers."
+   ]
+  ],
+  "images": [
+   "milton-and-king_1.jpg",
+   "milton-and-king_2.jpg",
+   "milton-and-king_3.jpg"
+  ]
+ },
+ "ads_1": "Room shots leading with the $3.18 price and free sample shipping in line one",
+ "soc_1": "Brand social strategy across Facebook, Instagram, Pinterest and YouTube"
+}
