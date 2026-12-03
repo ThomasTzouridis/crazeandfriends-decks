@@ -1,0 +1,60 @@
+{
+ "slug": "wonky-box",
+ "company": "Wonky Box",
+ "full_name": "Angus Simms",
+ "logo": "wonky-box.png",
+ "shot": "wonky-box.jpg",
+ "shot_caption": "wonkybox.nz",
+ "saw_lines": [
+  "Produce box buyers want the decision made for them, then they reorder without thinking about it each week.",
+  "So the sale is won in the first two lines, where shoppers decide this box fits their week or scroll past.",
+  "Your offer appears after 85% of the copy on a median ad of 61 words, so move the bundle into the first two lines of every ad."
+ ],
+ "sender": "Paraskevi Paraskevi",
+ "ads": {
+  "source": "Meta Ad Library, active ads, 3 Dec 2026",
+  "stats": [
+   [
+    "30",
+    "live Meta ads"
+   ],
+   [
+    "85%",
+    "copy before the offer"
+   ],
+   [
+    "0",
+    "ads with proof numbers"
+   ],
+   [
+    "18",
+    "different opening stories"
+   ]
+  ],
+  "points": [
+   [
+    "The offer sits too low",
+    "The offer appears after 85% of the copy on a median ad of 61 words, so few shoppers reach it. Move the bundle into the first two lines of every copy ad and cut the rest to one short paragraph."
+   ],
+   [
+    "No proof number in ads",
+    "Your 23 copy ads carry 0 proof numbers, so a new buyer has nothing to weigh the box against and hesitates. Collect one number, such as a review count or orders shipped, and open the next batch with it."
+   ],
+   [
+    "Creator posts run as brand ads",
+    "Only 2 of 23 copy ads are creator posts, run from your brand page, so they read as a company pitch. Whitelist both from the creator&rsquo;s account and cut three variations of each, opening with their own words."
+   ],
+   [
+    "Openers spread too thin",
+    "18 different openings run across 23 copy ads, so no message repeats enough to stick. Pick the two stories with the longest run, starting with the flower opener live since January, and build the next batch from them."
+   ]
+  ],
+  "images": [
+   "wonky-box_1.jpg",
+   "wonky-box_2.jpg",
+   "wonky-box_3.jpg"
+  ]
+ },
+ "ads_1": "Fewer openers, led by the flower story, with the bundle offer in line one",
+ "soc_1": "Brand social strategy across Facebook, Instagram, Tiktok and Youtube"
+}
