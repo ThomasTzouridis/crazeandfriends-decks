@@ -1,0 +1,60 @@
+{
+ "slug": "aida",
+ "company": "AIDA",
+ "full_name": "Eberhard Forner",
+ "logo": "aida.png",
+ "shot": "aida.jpg",
+ "shot_caption": "aida-whirlpools.de",
+ "saw_lines": [
+  "Nobody buys an outdoor whirlpool on impulse. They compare price, install needs and winter performance before they ever click buy.",
+  "So the sale is won or lost in line one. Skip install and winter questions and buyers leave for a rival.",
+  "Your 3 of 4 ads run one exact copy. Keep that copy, but change the opening line and the creative in each of those three ads."
+ ],
+ "sender": "Elias Rupp",
+ "ads": {
+  "source": "Meta Ad Library, active ads, 16 Dec 2026",
+  "stats": [
+   [
+    "10",
+    "live Meta ads"
+   ],
+   [
+    "3",
+    "share one exact copy"
+   ],
+   [
+    "6",
+    "catalog feed ads"
+   ],
+   [
+    "0",
+    "ads with an offer"
+   ]
+  ],
+  "points": [
+   [
+    "One copy repeats across ads",
+    "Three of your four ads run one exact copy, so the same buyers see identical lines and scroll past. Keep that copy, but change the opening line and creative in each of those three ads, and lead with a winter test."
+   ],
+   [
+    "No proof number shown",
+    "None of your 10 live ads shows a proof number, so buyers have nothing firm to weigh against the price. Pick one real count, such as reviews collected or units shipped, and open four ads with it."
+   ],
+   [
+    "Catalog ads lack a story",
+    "6 of your 10 live ads are catalog feed ads with no story, so the feed gives a buyer no reason to stop. Add three story ads, one for AIDA Riva and one for AIDA Playa, opening on a winter evening."
+   ],
+   [
+    "No offer in your ads",
+    "None of your 4 written ads carries an offer or discount, so a new buyer has no reason to act today. Give them one first order offer or a bundle, and put it in the opening line of three new ads."
+   ]
+  ],
+  "images": [
+   "aida_1.jpg",
+   "aida_2.jpg",
+   "aida_3.jpg"
+  ]
+ },
+ "ads_1": "Winter story video ads for Riva and Playa, each with its own opening line",
+ "soc_1": "Brand social strategy across Facebook, Instagram and Youtube"
+}
