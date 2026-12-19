@@ -44,7 +44,34 @@ NOT_COUNTED_CC = {'SI'}   # Thomas 2026-10-13: we sit in Celje, every deck sessi
 INTERNAL_DOMAINS = {'actiscale.com', 'aementum.com', 'crazeandfriends.com', 'crazeandfriends.rs'}
 TEAM = {'ognjen varadanin', 'veljko sprecakovic', 'jovana milojevic', 'dorde radovanovic', 'iva varadanin', 'thomas tzouridis'}
 TRACK_COL = 'AL'   # first column after the manual block AD:AK
-MEET_KEY_COL = 'K'
+MEET_SHEET = '1QS_-bRNx0SKDnT8myCzGZ8ySejSxQSc8hco_6MZKswc'   # "Meetings" in Drive Customer Templates / Craze&Friends - ActiScale: THE Meetings tracker since 2026-12-19 (Thomas). Presentation Log + Performance stay in P.SHEET.
+MEET_KEY_COL = 'AA'
+# the row lives in memory as 17 cells (0 name, 1 email, 2 website, 3 LinkedIn, 4 company LinkedIn, 5 phone, 6 event date, 7 conversation, 10 key,
+# 11 booked by, 12 matched by, 13 lead override, 14 sender, 15 platform, 16 booked date); MEET_COL says where each cell sits in the client template.
+# L:Y of the template (show up, qualified, follow up calls) are manual and never written.
+MEET_COL = {0: 'A', 1: 'B', 2: 'C', 3: 'D', 4: 'E', 5: 'F', 14: 'G', 15: 'H', 7: 'I', 16: 'J', 6: 'K', 10: 'AA', 11: 'AB', 12: 'AC', 13: 'AD'}
+MEET_W = 17
+
+
+def _ci(letter):
+    n = 0
+    for ch in letter: n = n * 26 + ord(ch) - 64
+    return n - 1
+
+
+def meet_in(r):
+    """Sheet row (A:AD) -> the 17 cells."""
+    r = list(r) + [''] * (30 - len(r))
+    out = [''] * MEET_W
+    for i, c in MEET_COL.items(): out[i] = str(r[_ci(c)]).strip()
+    return out
+
+
+def meet_out(row):
+    """The 17 cells -> sheet row A:AD, None (= cell left alone) wherever the template column is not ours."""
+    out = [None] * 30
+    for i, c in MEET_COL.items(): out[_ci(c)] = row[i]
+    return out
 MEET_HDR_LN = ['Booked by (if not the lead)', 'Matched by', 'Lead override (type the lead name, the row is then yours)']
 CAMPAIGNS_ALL = P.CAMPAIGNS   # the old healthcare campaign 639478 lived in the old organization (gone 2026-11-05)
 LINK_RE = re.compile(r'(?i)calendly\.com/og_crazeandfriends')
@@ -726,7 +753,7 @@ def slack_booking(ctx, row, key):
     tok = P.env('SLACK_USER_TOKEN')
     if not tok: P.say('slack booking: SLACK_USER_TOKEN missing'); return
     bits = [row[0], row[1], row[2], row[5] or 'no phone yet', 'meeting ' + row[6], row[11], row[12]]
-    text = '📅 Craze & Friends: new booking ' + ', '.join(b for b in bits if b) + '\nhttps://docs.google.com/spreadsheets/d/%s' % P.SHEET
+    text = '📅 Craze & Friends: new booking ' + ', '.join(b for b in bits if b) + '\nhttps://docs.google.com/spreadsheets/d/%s' % MEET_SHEET
     try:
         r = urllib.request.Request('https://slack.com/api/chat.postMessage', json.dumps({'channel': P.env('SLACK_BOOKING_CHANNEL') or 'C0BQ7TM6QGL', 'text': text}).encode(),
                                    {'Content-Type': 'application/json; charset=utf-8', 'Authorization': 'Bearer ' + tok})
@@ -751,10 +778,10 @@ def issues_of(ctx, seen):
             a = ctx.st.get('acted', {}).get(lid, {})
             left = [x for x in ('stop', 'tag', 'sb') if not a.get(x)]
             if left: out['steps ' + lid] = 'booked lead %s: %s still open after retry (%s)' % (r[0], ', '.join(left), '; '.join(a.get('notes') or [])[:200])
-        elif r[13]: out['match ' + key] = 'Lead override "%s" on booking %s matches no lead in the lead map, fix Meetings column N' % (r[13], r[0])
-        else: out['match ' + key] = 'booking %s (%s, %s) matched no lead, so no HeyReach stop / tag / Supabase: set the Lead override in Meetings column N' % (r[0], r[1], r[6])
+        elif r[13]: out['match ' + key] = 'Lead override "%s" on booking %s matches no lead in the lead map, fix Meetings column AD' % (r[13], r[0])
+        else: out['match ' + key] = 'booking %s (%s, %s) matched no lead, so no HeyReach stop / tag / Supabase: set the Lead override in Meetings column AD' % (r[0], r[1], r[6])
         if key not in ctx.st.get('slacked', []): out['slack ' + key] = 'Slack post missing for booking %s' % r[0]
-    for k, (who, err) in ctx.st.get('chat_fail', {}).items(): out['chat ' + k] = 'chat doc of %s failed, Meetings column H stays empty: %s' % (who, err)
+    for k, (who, err) in ctx.st.get('chat_fail', {}).items(): out['chat ' + k] = 'chat doc of %s failed, Meetings column I stays empty: %s' % (who, err)
     for who, err in ctx.errs: out['enrich ' + who] = 'enrich %s failed: %s' % (who, err)
     return out
 
@@ -818,22 +845,59 @@ def meet_row(ctx, res, inv, ev, start, key):
                '' if res['booker_is_lead'] else 'Booked by %s, %s' % (name, email), res['how'] + (', CHECK' if res['check'] else ''), '']
     else:
         row = [name + ' (no lead match)', email, '', '', '', phone, start, '', '', '', key, '', res['how'] + ', CHECK', '']
+    row += [''] * (MEET_W - len(row))
     try: enrich_row(ctx, row, res['lead'])
     except Exception as e: P.say('enrich failed for', row[0], repr(e)[:120]); ctx.errs.append((row[0], repr(e)[:120]))   # the row still lands, retried next run
     return row
 
 
+def meet_read(sv):
+    return [meet_in(r) for r in sv.values().get(spreadsheetId=MEET_SHEET, range='Meetings!A2:AD').execute().get('values', [])]
+
+
+def meet_append(sv, rows):
+    """Rows go under the last row that has a lead name, written to their exact range (the template has 1000 formatted rows, so no INSERT)."""
+    names = sv.values().get(spreadsheetId=MEET_SHEET, range='Meetings!A1:A').execute().get('values', [])
+    at = len(names) + 1
+    sv.values().update(spreadsheetId=MEET_SHEET, range='Meetings!A%d:AD%d' % (at, at + len(rows) - 1), valueInputOption='RAW', body={'values': [meet_out(r) for r in rows]}).execute()
+
+
+def migrate_old(sv, rows):
+    """One time (2026-12-19): the bookings of the old Meetings tab (P.SHEET, A:N, key in K) move into the new tracker as they are, so nothing
+    is matched or looked up twice. The old tab is left untouched. Returns the number of rows copied."""
+    have = {r[10] for r in rows if r[10]}
+    add = []
+    for r in sv.values().get(spreadsheetId=P.SHEET, range='Meetings!A2:N').execute().get('values', []):
+        r = [str(x).strip() for x in r] + [''] * (14 - len(r))
+        if not r[10] or r[10] in have: continue
+        add.append(r[:14] + [''] * (MEET_W - 14)); have.add(r[10])
+    if add: meet_append(sv, add); P.say('meetings: copied from the old tab:', len(add))
+    return len(add)
+
+
+def booked_with(ctx, lid, inv):
+    """{14: sender, 15: platform, 16: booked date} of a booking: the HeyReach sender of the matched lead (every C&F lead is a LinkedIn lead),
+    the day the booking was made (M/D/YYYY, Berlin, as in the other client trackers)."""
+    out = {}
+    sender = ((ctx.hr().get(lid) or {}).get('sender') or '') if lid else ''
+    if sender: out[14] = sender; out[15] = 'LinkedIn'
+    made = iso(inv.get('created_at'))
+    if made:
+        d = made.astimezone(BERLIN); out[16] = '%d/%d/%d' % (d.month, d.day, d.year)
+    return out
+
+
 def sync_meetings(sv, st, leads, tok):
     """Calendly -> Meetings tab. Returns {slug: booking date} of active bookings for the Presentation Log."""
     booked = {}
-    rows = sv.values().get(spreadsheetId=P.SHEET, range='Meetings!A2:N').execute().get('values', [])
-    hdr = sv.values().get(spreadsheetId=P.SHEET, range='Meetings!K1:N1').execute().get('values', [[]])[0]
+    rows = meet_read(sv)
+    hdr = sv.values().get(spreadsheetId=MEET_SHEET, range='Meetings!AA1:AD1').execute().get('values', [[]])[0]
     hdr = hdr + [''] * (4 - len(hdr))
     want = ['Calendly invitee (auto key)'] + MEET_HDR_LN
-    if hdr != want: sv.values().update(spreadsheetId=P.SHEET, range='Meetings!K1:N1', valueInputOption='RAW', body={'values': [want]}).execute()
+    if hdr != want: sv.values().update(spreadsheetId=MEET_SHEET, range='Meetings!AA1:AD1', valueInputOption='RAW', body={'values': [want]}).execute()
+    if migrate_old(sv, rows): rows = meet_read(sv)
     have = {}   # key -> (row number, row values)
     for i, r in enumerate(rows, start=2):
-        r = r + [''] * (14 - len(r))
         if r[10]: have[r[10]] = (i, r)
     ctx = Ctx(st, leads)
     name_of = {norm(v['name']): k for k, v in leads.items()}
@@ -849,11 +913,13 @@ def sync_meetings(sv, st, leads, tok):
         cell = start + ('' if active else ' (canceled)')
         if key in have:
             rn, r = have[key]
-            if r[6] != cell: updates.append({'range': 'Meetings!G%d' % rn, 'values': [[cell]]}); r[6] = cell
+            if r[6] != cell: updates.append({'range': 'Meetings!K%d' % rn, 'values': [[cell]]}); r[6] = cell
             lid = name_of.get(norm(r[13])) if r[13] else next((k for k in ctx.all_ids() if r[3].rstrip('/').lower().endswith('/in/' + k.lower())), None)
             try:
                 if enrich_row(ctx, r, lid): updates.append({'range': 'Meetings!B%d:F%d' % (rn, rn), 'values': [r[1:6]]})
             except Exception as e: P.say('enrich failed for', r[0], repr(e)[:120]); ctx.errs.append((r[0], repr(e)[:120]))   # Prospeo 429 etc: retried next run
+            for i, v in booked_with(ctx, lid, inv).items():   # sender, platform, booked date: only into an empty cell, a typed value stays
+                if v and not r[i]: updates.append({'range': 'Meetings!%s%d' % (MEET_COL[i], rn), 'values': [[v]]}); r[i] = v
             if active and lid and (leads.get(lid) or {}).get('slug'): booked[leads[lid].get('pslug') or leads[lid]['slug']] = start
             if active and lid: on_booked(ctx, lid, r)
             if active: slack_booking(ctx, r, key)
@@ -861,14 +927,15 @@ def sync_meetings(sv, st, leads, tok):
             continue
         res = resolve(ctx, inv, ev)
         row = meet_row(ctx, res, inv, ev, cell, key)
+        for i, v in booked_with(ctx, res['lead'], inv).items(): row[i] = v
         new.append(row); have[key] = (None, row)
         if active and res['lead'] and (leads.get(res['lead']) or {}).get('slug'): booked[leads[res['lead']].get('pslug') or leads[res['lead']]['slug']] = start
         if active and res['lead']: on_booked(ctx, res['lead'], row); st['perf_refresh'] = True
         if active: slack_booking(ctx, row, key)
         seen.append((key, row, res['lead'], active))
         P.say('booking', inv.get('name'), inv.get('email'), start, '->', row[0], '|', res['how'])
-    if updates: sv.values().batchUpdate(spreadsheetId=P.SHEET, body={'valueInputOption': 'RAW', 'data': updates}).execute()
-    if new: sv.values().append(spreadsheetId=P.SHEET, range='Meetings!A1', valueInputOption='RAW', insertDataOption='INSERT_ROWS', body={'values': new}).execute()
+    if updates: sv.values().batchUpdate(spreadsheetId=MEET_SHEET, body={'valueInputOption': 'RAW', 'data': updates}).execute()
+    if new: meet_append(sv, new)
     try: chat_docs(sv, st, ctx, seen)
     except Exception as e: P.say('chat docs failed:', repr(e)[:200]); ctx.errs.append(('chat docs', repr(e)[:120]))
     report(st, issues_of(ctx, seen))
@@ -892,8 +959,8 @@ def chat_docs(sv, st, ctx, seen):
         except Exception as ex: P.say('chat doc %s failed: %r' % (name, ex)); fails[str(key)] = (name, repr(ex)[:120]); continue
         items.append((str(key), url or chat_doc.NO_THREAD))
     st['chat_fail'] = fails   # issues_of turns these into the Slack issue DM
-    n = chat_doc.link_rows(sv, P.SHEET, 'Meetings', 'K', 'H', items) if items else 0
-    if n: P.say('chat docs linked in Meetings H:', n)
+    n = chat_doc.link_rows(sv, MEET_SHEET, 'Meetings', MEET_KEY_COL, MEET_COL[7], items) if items else 0
+    if n: P.say('chat docs linked in Meetings I:', n)
 
 
 # ---------- main ----------
