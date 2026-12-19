@@ -169,3 +169,12 @@ otherwise the tailnet block eats the beacons. New decks get the tracker from the
 
 ## Sender on the last slide (2026-11-13)
 The "Let's talk" slide shows the HeyReach sender of the lead's campaign: photo, name, title. Spec key `sender` (HeyReach `linkedInSenderFullName`, matched by first name), table `SENDERS` in `build.py` (16 senders, photos in `assets/team`). `cf_poll.py` passes the sender of the first connected lead of a slug to `deck_auto.py` (6th argument) and to the no ads data build. No or unknown sender = Ryan Ball, as on every deck built before. A new sender = one line in `SENDERS` plus a 475x594 photo in `assets/team`.
+
+## Apps decks (cf_apps.py, hub job `cf_apps`, hourly, live 2026-12-19)
+Only the ten running "Craze & Friends | <sender> | Apps" HeyReach campaigns (841536, 841544 to 841551, 841616), listed with list and sender in `cf_apps.json`. No other campaign is touched, and these ten are not in `cf_campaigns.json`, so `cf_poll.py` ignores them.
+- Design: the flowing one page proposal, `_src/apps_doc.py` (why I reached out, offer 35% more new users in 90 days, steps, four cases with LoKation first, booking button + sender). The other decks stay on `build.py` + `template.html`.
+- Address: every lead already has his link in the HeyReach field `URL`. The job builds the page at exactly that slug. A slug where an older deck already lives is never overwritten (Slack note instead).
+- Two stages per lead: (1) page right away, company name as text; (2) once he is connected (message 1 with the link goes one day later) the logo is tried once per company with `tools/logo.py` (`app-<domain>.png`, nothing usable = name as text) and the page is rebuilt once with the connect date. After that it is final.
+- Sender = the campaign's sender, same table and alias rule as `build.py` (Veljko, Đorđe, Nemanja, Jelena show Ognjen). "Running ads on Meta" in the opening line only when `metaAdsActive` > 0.
+- State `_private/cf_apps_state.json`. Shares `_private/cf_poll.lock` with `cf_poll.py`. `--dry` counts, `--local` builds into `CF_OUT` without git.
+- Tracking: the page sends the same events as the slide decks (5 sections = slides 1 to 5). Presentation Log rows for these leads are not wired yet (they are not in cf_poll's lead map).

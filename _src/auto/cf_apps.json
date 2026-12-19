@@ -1,0 +1,15 @@
+{
+ "_doc": "The Apps campaigns (HeyReach workspace 172761) whose leads get the flowing Apps deck from cf_apps.py. campaign id -> its lead list and its sender. Only campaigns listed here are touched by cf_apps.py. These are NOT in cf_campaigns.json on purpose.",
+ "campaigns": {
+  "841536": {"list": 1354332, "sender": "Ognjen Varađanin"},
+  "841544": {"list": 1354342, "sender": "Veljko Sprečaković"},
+  "841545": {"list": 1354344, "sender": "Jovana Milojević"},
+  "841546": {"list": 1354345, "sender": "Ryan Ball"},
+  "841547": {"list": 1354347, "sender": "Ana Stanković"},
+  "841548": {"list": 1354348, "sender": "Minja Djordjevic"},
+  "841549": {"list": 1354350, "sender": "Nemanja Stanojević"},
+  "841550": {"list": 1354351, "sender": "Jelena Novaković"},
+  "841551": {"list": 1354353, "sender": "Iva Varađanin"},
+  "841616": {"list": 1354485, "sender": "Đorđe Radovanović"}
+ }
+}
