@@ -879,7 +879,7 @@ def booked_with(ctx, lid, inv):
     """{14: sender, 15: platform, 16: booked date} of a booking: the HeyReach sender of the matched lead (every C&F lead is a LinkedIn lead),
     the day the booking was made (M/D/YYYY, Berlin, as in the other client trackers)."""
     out = {}
-    sender = ((ctx.hr().get(lid) or {}).get('sender') or '') if lid else ''
+    sender = ((ctx.fact(lid) or {}).get('sender') or '') if lid else ''   # lead map sender first, HeyReach as fallback
     if sender: out[14] = sender; out[15] = 'LinkedIn'
     made = iso(inv.get('created_at'))
     if made:
