@@ -138,7 +138,7 @@ def main():
         def publish(new, nfinal):
             if not new: return
             save()
-            P.git('add', '--', 'assets/clients')
+            P.git('add', '--', ':(glob)assets/clients/app-*.png')        # only this job's logos, never _preview or another job's files
             for i in range(0, len(new), 200): P.git('add', '--', *new[i:i + 200])
             if not P.git('diff', '--cached', '--name-only').strip(): return
             P.git('commit', '-q', '-m', 'apps decks (auto): %d pages, %d with logo try and connect date' % (len(new), nfinal))
