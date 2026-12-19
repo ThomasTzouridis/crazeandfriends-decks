@@ -19,6 +19,7 @@ import cf_poll as P
 import apps_doc as D
 CFG = {int(k): v for k, v in json.load(open(os.path.join(HERE, 'cf_apps.json'), encoding='utf-8'))['campaigns'].items()}
 STATE = os.path.join(ROOT, '_private', 'cf_apps_state.json')
+LEADMAP = os.path.join(ROOT, '_private', 'cf_apps_leads.json')   # {linkedin id: lead}, read by cf_track.py so a Calendly booking from an Apps deck finds its lead
 URL = re.compile(r'^https?://crazeandfriends-cases\.com/([a-z0-9][a-z0-9-]*)/?$')
 LOGOS_PER_RUN = 25      # logo.py is a browser run plus one vision call per company; the rest waits for the next hourly run
 say = P.say
@@ -104,6 +105,10 @@ def main():
         if real: P.git('pull', '--rebase', '--autostash', '-q')
         key = P.hr('/management/organizations/api-keys/workspaces/%d' % P.WS, P.env('HEYREACH_API_KEY'), method='GET')['publicApi']
         leads, bad, conn = fetch(key)
+        if real:
+            m = {l['lid']: {'slug': l['slug'], 'name': l['name'], 'first': l['name'].split(' ')[0], 'company': l['company'], 'website': l['website'],
+                            'sender': l['sender'].split(' ')[0], 'campaign': l['campaign']} for l in leads.values() if l['lid']}
+            json.dump(m, open(LEADMAP + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(LEADMAP + '.tmp', LEADMAP)
         state = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) and not a.local else {}
         pages, logos, told = state.setdefault('pages', {}), state.setdefault('logos', {}), state.setdefault('told', [])
         today = datetime.date.today().isoformat()
