@@ -1,5 +1,7 @@
 # craze&friends deck automation, the SOP (v2.2, the only version)
 
+**Private repo, public links (HARD RULE, Thomas 2026-12-23):** the GitHub repo is always private, the deck links always open for anyone without a login. Needs GitHub Pro on `ThomasTzouridis`. Steps and current status per repo: `Desktop\Presentations\README.md`, section "Private repo, public links".
+
 One personalized deck per lead, built from data, with exactly ONE Haiku call. Everything else is script.
 Measured: Primal Pastures 21,597, Porter Road 19,379, The Stationery Studio 17,961 tokens. Average ~19.6k per deck.
 Every claim on those three decks was checked by hand against the site and every live ad: 0 false claims.
