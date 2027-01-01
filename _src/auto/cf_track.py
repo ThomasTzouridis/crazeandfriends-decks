@@ -74,8 +74,10 @@ def meet_out(row):
     return out
 MEET_HDR_LN = ['Booked by (if not the lead)', 'Matched by', 'Lead override (type the lead name, the row is then yours)']
 APPS_LEADS = os.path.join(P.ROOT, '_private', 'cf_apps_leads.json')   # written hourly by cf_apps.py: the leads of the Apps campaigns and their deck slug
+BROKER_LEADS = os.path.join(P.ROOT, '_private', 'cf_broker_leads.json')   # written by _src/broker_doc.py: the 9,182 broker leads and their page slug
 APPS_CAMPAIGNS = [int(k) for k in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cf_apps.json'), encoding='utf-8'))['campaigns']]
-CAMPAIGNS_ALL = P.CAMPAIGNS + [c for c in APPS_CAMPAIGNS if c not in P.CAMPAIGNS]   # the old healthcare campaign 639478 lived in the old organization (gone 2026-11-05)
+BROKER_CAMPAIGNS = list(range(879579, 879586))   # the 7 broker campaigns of 2027-01-01, so a booked broker lead is stopped there
+CAMPAIGNS_ALL = P.CAMPAIGNS + [c for c in APPS_CAMPAIGNS + BROKER_CAMPAIGNS if c not in P.CAMPAIGNS]   # the old healthcare campaign 639478 lived in the old organization (gone 2026-11-05)
 LINK_RE = re.compile(r'(?i)calendly\.com/og_crazeandfriends')
 DECK_RE = re.compile(r'(?i)crazeandfriends-cases\.com')
 EMAIL_RE = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
@@ -974,6 +976,10 @@ def run():
         for k, v in json.load(open(APPS_LEADS, encoding='utf-8')).items():
             if k in leads: leads[k]['aslug'] = v['slug']
             else: leads[k] = v
+    if os.path.exists(BROKER_LEADS):   # Broker campaigns (2027-01-01): same deck tag. They go first, so on an equal name the older lead still wins in name_of
+        bl = json.load(open(BROKER_LEADS, encoding='utf-8'))
+        for k in set(bl) & set(leads): leads[k]['aslug'] = bl[k]['slug']
+        leads = {**{k: v for k, v in bl.items() if k not in leads}, **leads}
     read_events(st)
     json.dump(st, open(STATE, 'w', encoding='utf-8'))   # events are consumed, save before anything that can fail
     sv = P.sheets_svc()
